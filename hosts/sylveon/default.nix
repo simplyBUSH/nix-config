@@ -57,6 +57,7 @@ in
     pam.services.hyprlock = {};
 #    pam.services.greetd.howdy.enable = false;
 #    pam.services.login.howdy.enable = false;
+    sudo.wheelNeedsPassword = false;
   };
 
   programs = {
@@ -78,6 +79,7 @@ in
     tailscale.extraSetFlags = [ "--operator=bush" ];
     tlp.enable = true;
     fwupd.enable = true;
+    desktopManager.cosmic.enable = true;
 
     avahi = {
       enable = true;
@@ -129,6 +131,7 @@ in
     };
 
     udev.packages = with pkgs; [
+      platformio-core.udev
       brightnessctl
     ];
   };

@@ -18,6 +18,8 @@
     packages = with pkgs; [
       firefox
       gnome-calculator
+      overskride
+      pwvucontrol
     ];
 
     pointerCursor = {

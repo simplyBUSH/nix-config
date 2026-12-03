@@ -13,6 +13,7 @@
     extraPackages = with pkgs; [
       basedpyright
       ruff
+      zls
     ];
 
     plugins = with pkgs.vimPlugins; [
@@ -47,7 +48,7 @@
       nvim-web-devicons
       plenary-nvim
 
-  {
+    {
         plugin = nvim-lspconfig;
         type = "lua";
         config = ''
@@ -84,8 +85,18 @@
             capabilities = capabilities,
           })
 
+          -- Configure zls for Zig
+          vim.lsp.config("zls", {
+            capabilities = capabilities,
+            settings = {
+              zls = {
+                enable_build_on_save = true, -- Runs `zig build` diagnostics on save
+              },
+            },
+          })
+
           -- Enable the servers
-          vim.lsp.enable({ "clangd", "basedpyright", "ruff" })
+          vim.lsp.enable({ "clangd", "basedpyright", "ruff", "zls" })
 
           -- Configure error highlights and the floating error box
           vim.diagnostic.config({
