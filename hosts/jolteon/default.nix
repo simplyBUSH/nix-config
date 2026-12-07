@@ -4,13 +4,16 @@ let
   accent = "#FFFF00";
 in
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [ 
+    ./hardware-configuration.nix
+  ];
+
   home-manager.extraSpecialArgs = { inherit accent; };
 
   environment.systemPackages = with pkgs; [
     efibootmgr
-    openvpn
     refind
+    nh
   ];
 
   nix.settings.experimental-features = [
@@ -19,31 +22,15 @@ in
   ];
 
   nixpkgs.config.allowUnfree = true;
-  system.stateVersion = "25.05";
+  system.stateVersion = "26.11";
 
   networking = {
-  hostName = "jolteon";
-  networkmanager = {
-    enable = true;
-    ensureProfiles.profiles = {
-      "Wired connection 1" = {
-        connection = {
-          id = "Wired connection 1";
-          type = "ethernet";
-          interface-name = "enp7s0";
-        };
-        ethernet = {
-          wake-on-lan = "magic";
-        };
-        ipv4.method = "auto";
-        ipv6.addr-gen-mode = "default";
-        ipv6.method = "auto";
-      };
-    };
+    hostName = "jolteon";
+    networkmanager = { enable = true; };
+    interfaces.enp7s0.wakeOnLan.enable = true;
+    firewall.trustedInterfaces = [ "tailscale0" ];
+    firewall.allowedTCPPorts = [ 54321 ];
   };
-  interfaces.enp7s0.wakeOnLan.enable = true;
-  firewall.trustedInterfaces = [ "tailscale0" ];
-};
 
   users.users.bush = {
     isNormalUser = true;
@@ -57,15 +44,15 @@ in
 
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
-    nerd-fonts.fira-code
   ];
+
+  security = {
+    sudo.wheelNeedsPassword = false;
+  };
+
 
   programs ={
     dconf.enable = true;
-    hyprland ={
-      enable = true;
-      xwayland.enable = true;
-    };
     steam.enable = true;
     xwayland.enable = true;
     zsh.enable = true;
@@ -73,25 +60,27 @@ in
 
   services = {
     blueman.enable = true;
+    bnm.enable = true;
+    desktopManager.cosmic.enable = true;
     openssh.enable = true;
-    tailscale.enable = true;
+    tlp.enable = true;
+    fwupd.enable = true;
 
-    pipewire = {
+    avahi = {
       enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
     };
 
     greetd = {
       enable = true;
       settings = {
         default_session = {
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --background matrix --remember --cmd start-hyprland";
+          command = "${pkgs.tuigreet}/bin/tuigreet --time --background matrix --remember --cmd start-cosmic";
           user = "greeter";
-          };
         };
       };
+    };
 
     keyd = {
       enable = true; 
@@ -107,39 +96,49 @@ in
       };
     };
 
-    avahi = {
+    pipewire = {
       enable = true;
-      publish.enable = true;
-      publish.userServices = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
     };
 
-    ollama = {
+    tailscale = {
       enable = true;
-      package = pkgs.ollama-rocm;
+      extraSetFlags = [ "--operator=bush" ];
     };
   };
 
   hardware = {
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-      extraPackages = with pkgs; [
-      mesa.opencl
-      ];
-    };
+    enableRedistributableFirmware = true;
+    cpu.amd.updateMicrocode = true;
 
     bluetooth = {
       enable = true;
       powerOnBoot = true;
     };
 
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+    };
+
     uinput.enable = true;
   };
 
+  zramSwap = {
+    enable = true;
+    memoryPercent = 100;
+    algorithm = "zstd";
+    priority = 100;
+  };
+
   boot = {
-    kernelPackages = pkgs.linuxPackages_cachyos-lto-znver4;
+    kernelPackages = pkgs.linuxPackages_zen;
     kernelParams = [ "usbcore.autosuspend=-1" ];
-    initrd.kernelModules = [ "usbhid" "hid_generic" "amdgpu" ];
+    initrd.kernelModules = [ "usbhid" "hid_generic" "amdgpu" "cpuid"];
+    kernel.sysctl = { "vm.swappiness" = 180; };
+
 
     loader = {
       efi.canTouchEfiVariables = false;

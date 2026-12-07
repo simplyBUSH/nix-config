@@ -27,16 +27,17 @@ in
     "flakes"
   ];
 
-  virtualisation.docker.enable = true;
-  
   nixpkgs.config.allowUnfree = true;
   system.stateVersion = "26.05";
+
+  virtualisation.docker.enable = true;
+
   networking = {
     hostName = "sylveon";
     networkmanager = { enable = true; };
     firewall.trustedInterfaces = [ "tailscale0" ];
     firewall.allowedTCPPorts = [ 54321 ];
-};
+  };
 
   users.users.bush = {
     isNormalUser = true;
@@ -75,29 +76,13 @@ in
     blueman.enable = true;
     bnm.enable = true;
     openssh.enable = true;
-    tailscale.enable = true;
-    tailscale.extraSetFlags = [ "--operator=bush" ];
     tlp.enable = true;
     fwupd.enable = true;
-    desktopManager.cosmic.enable = true;
 
     avahi = {
       enable = true;
       nssmdns4 = true;
       openFirewall = true;
-    };
-
-    howdy = {
-      enable = false;
-      control = "sufficient";
-      settings.video.dark_threshold = 85;
-    };
-
-    pipewire = {
-      enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
     };
 
     greetd = {
@@ -106,9 +91,15 @@ in
         default_session = {
           command = "${pkgs.tuigreet}/bin/tuigreet --time --background matrix --remember --cmd start-hyprland";
           user = "greeter";
-          };
         };
       };
+    };
+
+    howdy = {
+      enable = false;
+      control = "sufficient";
+      settings.video.dark_threshold = 85;
+    };
 
     keyd = {
       enable = true; 
@@ -130,33 +121,44 @@ in
       HandlePowerKey = "ignore";
     };
 
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+    };
+
     udev.packages = with pkgs; [
       platformio-core.udev
       brightnessctl
     ];
+
+    tailscale = {
+      enable = true;
+      extraSetFlags = [ "--operator=bush" ];
+    };
   };
 
   hardware = {
     enableRedistributableFirmware = true;
     cpu.amd.updateMicrocode = true;
 
-    #ai
     amd-npu = {
       enable = false;
-      enableNPU = true;
-      enableLemonade = true;
+      enableNPU = false;
+      enableLemonade = false;
       gpuTarget = "gfx1152";
       lemonade.user = "bush";
+    };
+
+    bluetooth = {
+      enable = true;
+      powerOnBoot = true;
     };
 
     graphics = {
       enable = true;
       enable32Bit = true;
-    };
-
-    bluetooth = {
-      enable = true;
-      powerOnBoot = false;
     };
 
     uinput.enable = true;
@@ -169,17 +171,13 @@ in
     priority = 100;
   };
 
-
   boot = {
     initrd.kernelModules = [ "usbhid" "hid_generic" "cpuid" ];
     kernel.sysctl = { "vm.swappiness" = 180; };
     kernelPackages = pkgs.linuxPackages_zen;
     kernelParams = [ "iommu=pt" "amd_iommu=on" ];
     
-    binfmt.emulatedSystems = [ "aarch64-linux" ];
-
     resumeDevice = "/dev/disk/by-uuid/d8bcb427-2025-4edd-9724-b1dc84413626";
-
 
     loader = {
       efi.canTouchEfiVariables = true;
