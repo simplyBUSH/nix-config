@@ -3,6 +3,7 @@
   imports = [
     ./eww.nix
     ./hypridle.nix
+    ./dunst.nix
     ./hyprland.nix
     ./hyprlock.nix
     ./wofi.nix

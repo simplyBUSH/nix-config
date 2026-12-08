@@ -154,11 +154,12 @@ in
 
       # Layer rules (generates: hl.layer_rule({ ... }))
       layer_rule = [
-        { match = { namespace = "^(bar)$"; }; blur_popups = true; ignore_alpha = 0.1; }
-        { match = { namespace = "^(calendar)$"; }; blur = true; ignore_alpha = 0.1; }
-        { match = { namespace = "^(control-menu)$"; }; blur = true; ignore_alpha = 0.1; }
-        { match = { namespace = "^(pwr-menu)$"; }; blur = true; ignore_alpha = 0.1; }
-        { match = { namespace = "^(wofi)$"; }; blur = true; ignore_alpha = 0.1; }
+        { match = { namespace = "^(bar)$"; }; blur_popups = true; ignore_alpha = 0.2; }
+        { match = { namespace = "^(calendar)$"; }; blur = true; ignore_alpha = 0.2; }
+        { match = { namespace = "^(control-menu)$"; }; blur = true; ignore_alpha = 0.2; }
+        { match = { namespace = "^(pwr-menu)$"; }; blur = true; ignore_alpha = 0.2; }
+        { match = { namespace = "^(wofi)$"; }; blur = true; ignore_alpha = 0.2; }
+        { match = { namespace = "^(notifications)$"; }; blur = true; ignore_alpha = 0.2; }
       ];
 
       # Window rules (generates: hl.window_rule({ ... }))

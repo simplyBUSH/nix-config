@@ -75,6 +75,12 @@
 (defpoll used_ram :interval "1s"
   `free -h | awk '/^Mem:/ {print $3}'`)
 
+(defpoll dunst_paused :interval "1s" :initial "active"
+  `dunstctl rules --json 2>/dev/null | jq -r '.data[0][]? | select(.name.data == "silent_mode") | .enabled.data' 2>/dev/null | grep -qx 'true' && echo 'paused' || echo 'active'`)
+
+(defpoll notifications :interval "1s" :initial "[]"
+  "dunstctl history 2>/dev/null | jq -ce '[.data[0][]? | {id: .id.data, app: .appname.data, summary: .summary.data, body: .body.data, urgency: .urgency.data}]' 2>/dev/null || echo '[]'")
+
 
 (defwindow bar
   :monitor 0
@@ -146,8 +152,17 @@
 (defwidget clock []
   (button :class "pill clock-pill"
           :valign "center"
-          :onclick "if eww active-windows | grep -q 'calendar'; then rm -f /tmp/eww-popup-open; eww close calendar closer || true; else eww close control-menu pwr-menu || true; touch /tmp/eww-popup-open; eww open closer; eww open calendar; fi"
-    time))
+          :onclick "if eww active-windows | grep -q 'calendar'; then rm -f /tmp/eww-popup-open; eww close calendar closer || true; else eww close control-menu pwr-menu || true; eww poll notifications dunst_paused; touch /tmp/eww-popup-open; eww open closer; eww open calendar; fi"
+    (box :orientation "horizontal"
+         :space-evenly false
+         :valign "center"
+      (label :text time)
+      (label :class "clock-dnd-icon"
+             :visible "${dunst_paused == 'paused'}"
+             :text "󰂛")
+      (label :class "clock-notif-dot"
+            :visible "${arraylength(notifications) > 0}"
+            :text "●"))))
 
 
 (defwindow calendar
@@ -156,8 +171,8 @@
   :geometry (geometry
     :x "0px"
     :y "6px"
-    :width "230px"
-    :height "256px"
+    :width "600px"
+    :height "310px"
     :anchor "top center")
   :stacking "overlay"
   :exclusive false
@@ -166,8 +181,95 @@
 
 (defwidget cal []
   (box :class "popup-box cal-box"
+       :orientation "horizontal"
+       :space-evenly false
+       :spacing 12
+    (box :class "cal-column"
+         :orientation "vertical"
+         :valign "start"
+      (calendar :class "cal"))
+    (box :class "popup-divider"
+         :vexpand true)
+    (notification-panel)))
+
+(defwidget notification-panel []
+  (box :class "notif-panel"
        :orientation "vertical"
-    (calendar :class "cal")))
+       :space-evenly false
+       :hexpand true
+       :vexpand true
+       :spacing 8
+    (box :class "notif-header"
+         :orientation "horizontal"
+         :space-evenly false
+         :valign "center"
+         :spacing 8
+      (label :class "section-header"
+             :halign "start"
+             :hexpand true
+             :text "Notifications${arraylength(notifications) > 0 ? ' (' + arraylength(notifications) + ')' : ''}")
+      (button :class "toggle-btn ${dunst_paused == 'paused' ? 'active' : 'off'}"
+             :tooltip "Mute popups"
+             :onclick "dunstctl rule silent_mode toggle && eww poll dunst_paused"
+             (label :class "status-glyph"
+                :xalign 0.5
+                :yalign 0.5
+                :text "${dunst_paused == 'paused' ? '󰂛' : '󰂚'}"))
+      (button :class "notif-clear-btn"
+              :visible "${arraylength(notifications) > 0}"
+              :tooltip "Clear all"
+              :onclick "dunstctl history-clear && eww poll notifications"
+        (label :text "Clear")))
+
+    (box :class "notif-empty"
+         :visible "${arraylength(notifications) == 0}"
+         :orientation "vertical"
+         :valign "center"
+         :halign "center"
+         :vexpand true
+         :spacing 6
+      (label :class "notif-empty-icon"
+             :text "${dunst_paused == 'paused' ? '󰂛' : '󰂚'}")
+      (label :class "notif-empty-text"
+             :text "${dunst_paused == 'paused' ? 'Do Not Disturb' : 'No notifications'}"))
+
+    (scroll :class "notif-scroll"
+            :visible "${arraylength(notifications) > 0}"
+            :vscroll true
+            :hscroll false
+            :vexpand true
+            :hexpand true
+      (box :class "notif-list"
+           :orientation "vertical"
+           :space-evenly false
+           :spacing 8
+        (for n in notifications
+          (box :class "notif-card ${n.urgency == 'CRITICAL' ? 'critical' : ''}"
+               :orientation "vertical"
+               :space-evenly false
+               :spacing 3
+            (box :orientation "horizontal"
+                 :space-evenly false
+                 :valign "center"
+              (label :class "notif-app"
+                     :halign "start"
+                     :hexpand true
+                     :limit-width 28
+                     :text "${n.app != '' ? n.app : 'Notification'}")
+              (button :class "notif-close-btn"
+                      :onclick "dunstctl history-rm ${n.id} && eww poll notifications"
+                (label :xalign 0.5 :yalign 0.5 :text "󰅖")))
+            (label :class "notif-summary"
+                   :halign "start"
+                   :xalign 0
+                   :wrap true
+                   :text "${n.summary}")
+            (label :class "notif-body"
+                   :visible "${n.body != ''}"
+                   :halign "start"
+                   :xalign 0
+                   :wrap true
+                   :text "${n.body}")))))))
 
 
 (defwidget right-modules []
@@ -239,25 +341,14 @@
                           EWW_BATTERY.BAT1.status == 'Discharging' ? '' : '-'}")
           (label :class "battery-text"
                  :xalign 0
-                 :text "${EWW_BATTERY.BAT1.capacity}%"))))
-
-    (button :class "circle-btn pwr"
-            :halign "center"
-            :valign "center"
-            :onclick "if eww active-windows | grep -q 'pwr-menu'; then rm -f /tmp/eww-popup-open; eww close pwr-menu closer || true; else eww close calendar control-menu || true; touch /tmp/eww-popup-open; eww open closer; eww open pwr-menu; fi"
-      (label :class "pwr-icon"
-             :halign "center"
-             :valign "center"
-             :xalign 0.5
-             :yalign 0.5
-             :text "⏻"))))
+                 :text "${EWW_BATTERY.BAT1.capacity}%"))))))
 
 
 (defwindow control-menu
   :monitor 0
   :namespace "control-menu"
   :geometry (geometry
-    :x "46px"
+    :x "8px"
     :y "6px"
     :width "308px"
     :height "180px"

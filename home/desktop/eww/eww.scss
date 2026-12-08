@@ -12,6 +12,7 @@ $gap: 8px;
 .bar {
   background-color: $bg;
   color: $fg;
+  padding-bottom: 6px;
 }
 
 .tray {
@@ -115,8 +116,7 @@ $gap: 8px;
 .brightness-icon,
 .wifi-icon,
 .bluetooth-icon,
-.battery-arrow,
-.pwr {
+.battery-arrow {
   font-size: 17px;
 }
 
@@ -149,12 +149,6 @@ $gap: 8px;
 .brightness-text,
 .battery-text {
   min-width: 36px;
-}
-
-.pwr-icon {
-  padding: 0px;
-  margin: 0px;
-  padding-right: 4px;
 }
 
 .popup-box {
@@ -349,7 +343,124 @@ menu separator {
   min-width: 20px;
   min-height: 20px;
 }
+
+.clock-notif-dot {
+  color: $accent;
+  font-size: 9px;
+  margin-left: 8px;
+}
+
+.clock-dnd-icon {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+  margin-left: 8px;
+}
+
+.clock-pill:hover {
+  .clock-notif-dot,
+  .clock-dnd-icon {
+    color: $bg;
+  }
+}
+
+.cal-column {
+  min-width: 224px;
+}
+
+.popup-divider {
+  background-color: rgba(255, 255, 255, 0.12);
+  min-width: 1px;
+}
+
+.notif-panel {
+  min-width: 320px;
+}
+
+.notif-clear-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: $fg;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  min-height: 26px;
+  transition: background-color 150ms ease-in-out, color 150ms ease-in-out;
+
+  &:hover {
+    background-color: $accent;
+    color: $bg;
+  }
+}
+
+.notif-empty-icon {
+  font-size: 28px;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.notif-empty-text {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.notif-list {
+  padding-right: 6px;
+}
+
+.notif-card {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 8px 10px;
+  border-left: 2px solid transparent;
+
+  &.critical {
+    border-left: 2px solid $accent;
+    background-color: rgba(123, 151, 163, 0.14);
+  }
+}
+
+.notif-app {
+  font-size: 11px;
+  font-weight: bold;
+  color: $accent;
+}
+
+.notif-summary {
+  font-size: 13px;
+  font-weight: bold;
+  color: $fg;
+}
+
+.notif-body {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.notif-close-btn {
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  transition: background-color 150ms ease-in-out, color 150ms ease-in-out;
+
+  &:hover {
+    background-color: $accent;
+    color: $bg;
+  }
+}
+
+.notif-scroll scrollbar slider {
+  min-width: 4px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.2);
+
+  &:hover {
+    background-color: $accent;
+  }
+}
+
 .corner-tl { background-image: radial-gradient(circle at 100% 100%, transparent 20px, $bg 20px); }
 .corner-tr { background-image: radial-gradient(circle at 0% 100%, transparent 20px, $bg 20px); }
 .corner-bl { background-image: radial-gradient(circle at 100% 0%, transparent 20px, $bg 20px); }
 .corner-br { background-image: radial-gradient(circle at 0% 0%, transparent 20px, $bg 20px); }
+
