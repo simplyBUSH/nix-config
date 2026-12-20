@@ -1,11 +1,13 @@
 { pkgs, inputs, ... }:
 
 let
-  accent = "#7B97A3";
+  accent = "#FB8CB1";
 in
 {
   imports = [
     ./hardware-configuration.nix
+    ./services.nix
+    ./virtualisation.nix
   ];
 
   home-manager.extraSpecialArgs = { inherit accent; };
@@ -31,8 +33,6 @@ in
   nixpkgs.config.allowUnfree = true;
   system.stateVersion = "26.05";
 
-  virtualisation.docker.enable = true;
-
   networking = {
     hostName = "sylveon";
     networkmanager = { enable = true; };
@@ -55,10 +55,7 @@ in
   ];
 
   security = {
-#    pam.howdy.enable = true;
     pam.services.hyprlock = {};
-#    pam.services.greetd.howdy.enable = false;
-#    pam.services.login.howdy.enable = false;
     sudo.wheelNeedsPassword = false;
     tpm2.enable = true;
   };
@@ -74,84 +71,9 @@ in
     zsh.enable = true;
   };
 
-  services = {
-    blueman.enable = true;
-    bnm.enable = true;
-    openssh.enable = true;
-    tlp.enable = true;
-    fwupd.enable = true;
-
-    avahi = {
-      enable = true;
-      nssmdns4 = true;
-      openFirewall = true;
-    };
-
-    greetd = {
-      enable = true;
-      settings = {
-        default_session = {
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --background matrix --remember --cmd start-hyprland";
-          user = "greeter";
-        };
-      };
-    };
-
-    howdy = {
-      enable = false;
-      control = "sufficient";
-      settings.video.dark_threshold = 85;
-    };
-
-    keyd = {
-      enable = true; 
-      keyboards = {
-        default = {
-          ids = [ "*" ]; 
-          settings = {
-            main = {
-              capslock = "leftmeta";
-            };
-          };
-        };
-      };
-    };
-
-    logind.settings.Login = {
-      HandleLidSwitch = "suspend-then-hibernate";
-      HandleLidSwitchExternalPower = "suspend-then-hibernate";
-      HandlePowerKey = "ignore";
-    };
-
-    pipewire = {
-      enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
-    };
-
-    udev.packages = with pkgs; [
-      platformio-core.udev
-      brightnessctl
-    ];
-
-    tailscale = {
-      enable = true;
-      extraSetFlags = [ "--operator=bush" ];
-    };
-  };
-
   hardware = {
     enableRedistributableFirmware = true;
     cpu.amd.updateMicrocode = true;
-
-    amd-npu = {
-      enable = false;
-      enableNPU = false;
-      enableLemonade = false;
-      gpuTarget = "gfx1152";
-      lemonade.user = "bush";
-    };
 
     bluetooth = {
       enable = true;
