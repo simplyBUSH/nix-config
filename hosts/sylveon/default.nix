@@ -11,7 +11,7 @@ in
   home-manager.extraSpecialArgs = { inherit accent; };
 
   systemd.sleep.settings.Sleep = {
-    HibernateDelaySec = "8h";
+    HibernateDelaySec = "1h";
   };
 
   environment.systemPackages = with pkgs; [
@@ -20,6 +20,7 @@ in
     efibootmgr
     nh
     pciutils
+    sbctl
   ];
 
   nix.settings.experimental-features = [
@@ -59,6 +60,7 @@ in
 #    pam.services.greetd.howdy.enable = false;
 #    pam.services.login.howdy.enable = false;
     sudo.wheelNeedsPassword = false;
+    tpm2.enable = true;
   };
 
   programs = {
@@ -169,20 +171,5 @@ in
     memoryPercent = 100;
     algorithm = "zstd";
     priority = 100;
-  };
-
-  boot = {
-    initrd.kernelModules = [ "usbhid" "hid_generic" "cpuid" ];
-    initrd.luks.devices."luks-8868b2c2-5d73-48a1-b8ad-f95b4c8cf34e".device = "/dev/disk/by-uuid/8868b2c2-5d73-48a1-b8ad-f95b4c8cf34e";
-    kernel.sysctl = { "vm.swappiness" = 180; };
-    kernelPackages = pkgs.linuxPackages_zen;
-    kernelParams = [ "iommu=pt" "amd_iommu=on" ];
-    
-    resumeDevice = "/dev/mapper/luks-8868b2c2-5d73-48a1-b8ad-f95b4c8cf34e";
-
-    loader = {
-      efi.canTouchEfiVariables = true;
-      systemd-boot.enable = true;
-    };
   };
  }

@@ -15,6 +15,10 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ self, nixpkgs, home-manager, nixos-hardware, chaotic, nix-amd-ai, nixos-wsl, ... }: {
@@ -43,6 +47,7 @@
         home-manager.nixosModules.home-manager
         nix-amd-ai.nixosModules.default
         inputs.bnm.nixosModules.default
+        inputs.lanzaboote.nixosModules.lanzaboote
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
