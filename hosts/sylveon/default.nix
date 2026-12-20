@@ -11,7 +11,7 @@ in
   home-manager.extraSpecialArgs = { inherit accent; };
 
   systemd.sleep.settings.Sleep = {
-    HibernateDelaySec = "2h";
+    HibernateDelaySec = "8h";
   };
 
   environment.systemPackages = with pkgs; [
@@ -173,11 +173,12 @@ in
 
   boot = {
     initrd.kernelModules = [ "usbhid" "hid_generic" "cpuid" ];
+    initrd.luks.devices."luks-8868b2c2-5d73-48a1-b8ad-f95b4c8cf34e".device = "/dev/disk/by-uuid/8868b2c2-5d73-48a1-b8ad-f95b4c8cf34e";
     kernel.sysctl = { "vm.swappiness" = 180; };
     kernelPackages = pkgs.linuxPackages_zen;
     kernelParams = [ "iommu=pt" "amd_iommu=on" ];
     
-    resumeDevice = "/dev/disk/by-uuid/d8bcb427-2025-4edd-9724-b1dc84413626";
+    resumeDevice = "/dev/mapper/luks-8868b2c2-5d73-48a1-b8ad-f95b4c8cf34e";
 
     loader = {
       efi.canTouchEfiVariables = true;

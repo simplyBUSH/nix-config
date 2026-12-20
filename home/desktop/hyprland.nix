@@ -214,7 +214,7 @@ in
           (mkBind ''mod .. " + R"'' ''hl.dsp.exec_cmd("hyprctl reload")'')
           (mkBind ''mod .. " + T"'' ''hl.dsp.exec_cmd(term)'')
           (mkBind ''mod .. " + V"'' ''hl.dsp.exec_cmd("vesktop")'')
-          (mkBind ''mod .. " + W"'' ''hl.dsp.exec_cmd("firefox")'')
+          (mkBind ''mod .. " + W"'' ''hl.dsp.exec_cmd("librewolf")'')
 
           # Wofi launcher
           (mkBind ''mod .. " + space"'' ''hl.dsp.exec_cmd("wofi --show drun")'')

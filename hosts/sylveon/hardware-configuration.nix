@@ -8,23 +8,27 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "thunderbolt" "usb_storage" "sd_mod" ];
+  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "thunderbolt" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/6ce0fb13-13c0-4658-8939-666a4defa5cc";
+    { device = "/dev/mapper/luks-b24e5774-997e-4342-91db-44e1baa571bc";
       fsType = "ext4";
     };
 
+  boot.initrd.luks.devices."luks-b24e5774-997e-4342-91db-44e1baa571bc".device = "/dev/disk/by-uuid/b24e5774-997e-4342-91db-44e1baa571bc";
+
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/4642-C355";
+    { device = "/dev/disk/by-uuid/2F8E-1814";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-  swapDevices =    [ { device = "/dev/disk/by-uuid/d8bcb427-2025-4edd-9724-b1dc84413626"; } ];
+  swapDevices =
+    [ { device = "/dev/mapper/luks-8868b2c2-5d73-48a1-b8ad-f95b4c8cf34e"; }
+    ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

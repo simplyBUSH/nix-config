@@ -16,7 +16,7 @@
     stateVersion = "26.05";
 
     packages = with pkgs; [
-      firefox
+      librewolf
       gnome-calculator
       overskride
       pwvucontrol
@@ -40,10 +40,23 @@
 
   gtk = {
     enable = true;
-    gtk4.theme = null;
+
     theme = {
       name = "Adwaita-dark";
+      package = pkgs.gnome-themes-extra;
+    };
+
+    iconTheme = {
+      name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
+    };
+
+    gtk3.extraConfig = {
+      gtk-application-prefer-dark-theme = 1;
+    };
+
+    gtk4.extraConfig = {
+      gtk-application-prefer-dark-theme = 1;
     };
   };
 
