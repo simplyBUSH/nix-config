@@ -20,6 +20,7 @@
       gnome-calculator
       overskride
       pwvucontrol
+      libreoffice
     ];
 
     pointerCursor = {

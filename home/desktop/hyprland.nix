@@ -246,6 +246,7 @@ in
           (mkBind ''mod .. " + SHIFT + S"'' ''hl.dsp.exec_cmd("${pkgs.grimblast}/bin/grimblast copy area")'')
           (mkBind ''mod .. " + P"'' ''hl.dsp.exec_cmd("${pkgs.grimblast}/bin/grimblast copy screen")'')
           (mkBind ''"XF86Calculator"'' ''hl.dsp.exec_cmd("${pkgs.gnome-calculator}/bin/gnome-calculator")'')
+          (mkBind ''"XF86Favorites "'' ''hl.dsp.exec_cmd("${pkgs.hyprpicker}/bin/hyprpicker")'')
 
           # Mouse binds (replaces bindm via { mouse = true })
           (mkBindFlags ''mod .. " + mouse:272"'' ''hl.dsp.window.drag()'' { mouse = true; })

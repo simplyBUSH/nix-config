@@ -51,6 +51,19 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
+  fileSystems."/mnt/storage" = {
+    device = "/dev/disk/by-uuid/6BBB-B020";
+    fsType = "exfat";
+    options = [
+      "nofail"
+      "x-systemd.automount"
+      "uid=1000"
+      "gid=100"
+      "umask=022"
+      "user"
+      ];
+    };
+
   swapDevices =
     [ { device = "/dev/mapper/luks-8868b2c2-5d73-48a1-b8ad-f95b4c8cf34e"; }
     ];
