@@ -14,5 +14,6 @@
     swaybg
     grimblast
     hyprpicker
+    cosmic-files
   ];
 }

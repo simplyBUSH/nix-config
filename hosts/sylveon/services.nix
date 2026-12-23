@@ -6,7 +6,6 @@
     openssh.enable = true;
     tlp.enable = true;
     fwupd.enable = true;
-    desktopManager.cosmic.enable = true;
 
     avahi = {
       enable = true;

@@ -210,7 +210,8 @@ in
 
           # Apps
           (mkBind ''mod .. " + Return"'' ''hl.dsp.exec_cmd(term)'')
-          (mkBind ''mod .. " + M"'' ''hl.dsp.exec_cmd("element-desktop")'')
+          (mkBind ''mod .. " + M"'' ''hl.dsp.exec_cmd("sable")'')
+          (mkBind ''mod .. " + E"'' ''hl.dsp.exec_cmd("cosmic-files")'')
           (mkBind ''mod .. " + R"'' ''hl.dsp.exec_cmd("hyprctl reload")'')
           (mkBind ''mod .. " + T"'' ''hl.dsp.exec_cmd(term)'')
           (mkBind ''mod .. " + V"'' ''hl.dsp.exec_cmd("vesktop")'')

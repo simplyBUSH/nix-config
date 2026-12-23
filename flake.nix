@@ -2,11 +2,12 @@
   description = "personal nix configs";
   
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
-    nix-amd-ai.url = "github:noamsto/nix-amd-ai";
     bnm.url = "github:dopeCape/better-nm";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+    sable.url = "github:SableClient/sable-next";
+    nix-amd-ai.url = "github:noamsto/nix-amd-ai";
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
