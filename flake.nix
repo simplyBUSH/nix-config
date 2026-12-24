@@ -20,9 +20,13 @@
       url = "github:nix-community/lanzaboote";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-avf = {
+      url = "github:outlawsanzhang/nixos-avf";
+      flake = false;
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, nixos-hardware, chaotic, nix-amd-ai, nixos-wsl, ... }: {
+  outputs = inputs@{ self, nixpkgs, home-manager, nixos-hardware, chaotic, nix-amd-ai, nixos-wsl, nixos-avf, ... }: {
     nixosConfigurations."jolteon" = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
@@ -76,11 +80,20 @@
       ];
     };
 
-    homeConfigurations."bush@espeon" = home-manager.lib.homeManagerConfiguration {
-      pkgs = nixpkgs.legacyPackages."aarch64-linux";
-      extraSpecialArgs = { inherit inputs; accent = "#8D83C5"; };
+    nixosConfigurations."avf" = nixpkgs.lib.nixosSystem {
+      system = "aarch64-linux";
+      specialArgs = { inherit inputs; };
       modules = [
-        ./home/systems/espeon.nix
+        "${nixos-avf}/avf"
+        ./hosts/avf
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = { inherit inputs; };
+          home-manager.users.bush = import ./home/systems/avf.nix;
+          home-manager.backupFileExtension = "backup";
+        }
       ];
     };
   };
