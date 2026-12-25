@@ -260,6 +260,22 @@
         "type": "github"
       }
     },
+    "nixos-avf": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1774038879,
+        "narHash": "sha256-HkbqIdHpUv2ocdx4RNjPq6Z81iDpIuttpQ9LtC5hkOg=",
+        "owner": "outlawsanzhang",
+        "repo": "nixos-avf-koiterminal",
+        "rev": "094c8e7254f08d748fa3bc9f6fc7d5d19fe470f1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "outlawsanzhang",
+        "repo": "nixos-avf-koiterminal",
+        "type": "github"
+      }
+    },
     "nixos-hardware": {
       "inputs": {
         "nixpkgs": "nixpkgs_4"
@@ -390,6 +406,19 @@
         "type": "github"
       }
     },
+    "nixpkgs_6": {
+      "locked": {
+        "lastModified": 1794537146,
+        "narHash": "sha256-bTKSclXJAmo9qdxPedTBHUGr8awPr4BrbOoOutJsYIc=",
+        "rev": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1119549.d5cc68339997/nixexprs.tar.zst?lastModified=1794537146&rev=d5cc6833999746cffdfe0598f7bc801a57b887a9"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -419,9 +448,11 @@
         "home-manager": "home-manager_2",
         "lanzaboote": "lanzaboote",
         "nix-amd-ai": "nix-amd-ai",
+        "nixos-avf": "nixos-avf",
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
-        "nixpkgs": "nixpkgs_5"
+        "nixpkgs": "nixpkgs_5",
+        "sable": "sable"
       }
     },
     "rust-overlay": {
@@ -442,6 +473,24 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "sable": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_6"
+      },
+      "locked": {
+        "lastModified": 1798107062,
+        "narHash": "sha256-4enzMppSCSCgKbEouCnW+7fIy+v7Hu4nqg4eOi6BByU=",
+        "owner": "SableClient",
+        "repo": "sable-next",
+        "rev": "a549016f51a816f9cf46daae788161a489d4ba43",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SableClient",
+        "repo": "sable-next",
         "type": "github"
       }
     },

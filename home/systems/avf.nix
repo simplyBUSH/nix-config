@@ -7,9 +7,39 @@
     ../shell/zsh.nix
   ];
 
-  home.username = "bush";
-  home.homeDirectory = "/home/bush";
-  home.stateVersion = "24.11";
+  targets.genericLinux.enable = true;
+
+  home = {
+    username = "bush";
+    homeDirectory = "/home/bush";
+    stateVersion = "26.05";
+
+    packages = with pkgs; [
+        btop
+        curl
+        eza
+        fastfetch
+        fd
+        ffmpeg
+        fzf
+        gping
+        jq
+        mosh
+        ripgrep
+        speedtest-cli
+        tree
+        iw
+        uv
+        wget
+        fend
+    ];
+  };
+
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+    nix-direnv.enable = true;
+  };
 
   programs.home-manager.enable = true;
 }
