@@ -229,6 +229,7 @@ in
           (mkBind ''mod .. " + B"'' ''hl.dsp.exec_cmd("/nix/store/5ci0gp7vb32qlwvqi1hbmc993nlmxy7w-screenai-0.1.0/bin/screenai --trigger")'')
 
           # Session & Eww
+          (mkBind ''"CTRL + SHIFT + Escape"'' ''hl.dsp.exec_cmd([[if eww active-windows | grep -q 'pwr-menu'; then rm -f /tmp/eww-popup-open; eww close pwr-menu closer || true; else eww close calendar control-menu || true; touch /tmp/eww-popup-open; eww open closer; eww open pwr-menu; fi]])'')
           (mkBind ''mod .. " + L"'' ''hl.dsp.exec_cmd("hyprlock")'')
           (mkBind ''mod .. " + SHIFT + L"'' ''hl.dsp.exec_cmd("pkill hyprland")'')
           (mkBindFlags ''"Escape"'' ''

@@ -25,6 +25,6 @@
     ./git.nix
     ./hyfetch.nix
     ./nvim.nix
-    ./yazi.nix
+#    ./yazi.nix
   ];
 }

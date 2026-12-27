@@ -4,25 +4,31 @@
   imports = [
     ../chat
     ../cli
+    ../desktop
     ../gaming
     ../shell
   ];
 
-  home.username = "bush";
-  home.homeDirectory = "/home/bush";
-  home.stateVersion = "26.11";
+  home = {
+    username = "bush";
+    homeDirectory = "/home/bush";
+    stateVersion = "26.05";
 
-  home.packages = with pkgs; [
-    firefox
-    spotify
-  ];
+    packages = with pkgs; [
+      librewolf
+      gnome-calculator
+      overskride
+      pwvucontrol
+      spotify
+    ];
 
-  home.pointerCursor = {
-    enable = true;
-    name = "Adwaita";
-    package = pkgs.adwaita-icon-theme;
-    size = 24;
-    gtk.enable = true;
+    pointerCursor = {
+      enable = true;
+      name = "Adwaita";
+      package = pkgs.adwaita-icon-theme;
+      size = 24;
+      gtk.enable = true;
+    };
   };
 
   programs.direnv = {
@@ -34,10 +40,23 @@
 
   gtk = {
     enable = true;
-    gtk4.theme = null;
+
     theme = {
       name = "Adwaita-dark";
+      package = pkgs.gnome-themes-extra;
+    };
+
+    iconTheme = {
+      name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
+    };
+
+    gtk3.extraConfig = {
+      gtk-application-prefer-dark-theme = 1;
+    };
+
+    gtk4.extraConfig = {
+      gtk-application-prefer-dark-theme = 1;
     };
   };
 

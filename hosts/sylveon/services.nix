@@ -44,7 +44,7 @@
     };
 
     ollama = {
-      enable = true;
+      enable = false;
       package = pkgs.ollama-vulkan;
 #      rocmOverrideGfx = "11.5.2";
       loadModels = [ 
@@ -61,7 +61,7 @@
     };
 
     udev.packages = with pkgs; [
-      platformio-core.udev
+#      platformio-core.udev
       brightnessctl
     ];
 

@@ -1,13 +1,13 @@
-{ pkgs, ... }:
+{ pkgs, lib, osConfig, ... }:
 {
   imports = [
     ./eww.nix
-    ./hypridle.nix
     ./dunst.nix
     ./hyprland.nix
     ./hyprlock.nix
     ./wofi.nix
-#    ./sway.nix
+  ] ++ lib.optionals (osConfig.networking.hostName == "sylveon") [
+    ./hypridle.nix
   ];
 
   home.packages = with pkgs; [

@@ -6,14 +6,17 @@ in
 {
   imports = [ 
     ./hardware-configuration.nix
+    ./services.nix
   ];
 
   home-manager.extraSpecialArgs = { inherit accent; };
 
   environment.systemPackages = with pkgs; [
     efibootmgr
+    android-tools
     refind
     nh
+    pciutils
   ];
 
   nix.settings.experimental-features = [
@@ -27,7 +30,6 @@ in
   networking = {
     hostName = "jolteon";
     networkmanager = { enable = true; };
-    interfaces.enp7s0.wakeOnLan.enable = true;
     firewall.trustedInterfaces = [ "tailscale0" ];
     firewall.allowedTCPPorts = [ 54321 ];
   };
@@ -56,56 +58,9 @@ in
     steam.enable = true;
     xwayland.enable = true;
     zsh.enable = true;
-  };
-
-  services = {
-    blueman.enable = true;
-    bnm.enable = true;
-    desktopManager.cosmic.enable = true;
-    openssh.enable = true;
-    tlp.enable = true;
-    fwupd.enable = true;
-
-    avahi = {
+    hyprland ={
       enable = true;
-      nssmdns4 = true;
-      openFirewall = true;
-    };
-
-    greetd = {
-      enable = true;
-      settings = {
-        default_session = {
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --background matrix --remember --cmd start-cosmic";
-          user = "greeter";
-        };
-      };
-    };
-
-    keyd = {
-      enable = true; 
-      keyboards = {
-        default = {
-          ids = [ "*" ]; 
-          settings = {
-            main = {
-              capslock = "leftmeta";
-            };
-          };
-        };
-      };
-    };
-
-    pipewire = {
-      enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
-    };
-
-    tailscale = {
-      enable = true;
-      extraSetFlags = [ "--operator=bush" ];
+      xwayland.enable = true;
     };
   };
 

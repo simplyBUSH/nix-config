@@ -76,11 +76,11 @@
       ];
     };
 
-    homeConfigurations."bush@rotom-avf" = home-manager.lib.homeManagerConfiguration {
+    homeConfigurations."bush@avf" = home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages."aarch64-linux";
       extraSpecialArgs = { inherit inputs; accent = "#3491CB"; };
       modules = [
-        ./home/systems/avf
+        ./home/systems/avf.nix
       ];
     };
   };

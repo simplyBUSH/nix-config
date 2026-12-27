@@ -5,9 +5,9 @@
     ../chat
     ../cli
     ../desktop
-    ../shell
-    ../gaming
     ../fun.nix
+    ../gaming
+    ../shell
   ];
 
   home = {

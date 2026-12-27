@@ -98,8 +98,7 @@ $gap: 8px;
 }
 
 .control-pill {
-  min-width: 284px;
-  padding: 0px 12px;
+  padding: 0px 14px;
   transition: background-color 150ms ease-in-out, color 150ms ease-in-out;
 
   &:hover {
@@ -463,4 +462,3 @@ menu separator {
 .corner-tr { background-image: radial-gradient(circle at 0% 100%, transparent 20px, $bg 20px); }
 .corner-bl { background-image: radial-gradient(circle at 100% 0%, transparent 20px, $bg 20px); }
 .corner-br { background-image: radial-gradient(circle at 0% 0%, transparent 20px, $bg 20px); }
-
