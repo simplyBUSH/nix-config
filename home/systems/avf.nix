@@ -10,9 +10,9 @@
   targets.genericLinux.enable = true;
 
   home = {
-    username = "bush";
-    homeDirectory = "/home/bush";
-    stateVersion = "26.05";
+    username = "droid";
+    homeDirectory = "/home/droid";
+    stateVersion = "26.11";
 
     packages = with pkgs; [
         btop

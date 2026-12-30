@@ -29,6 +29,7 @@
       modules = [
         ./hosts/jolteon
         home-manager.nixosModules.home-manager
+        inputs.bnm.nixosModules.default
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
@@ -76,7 +77,7 @@
       ];
     };
 
-    homeConfigurations."bush@avf" = home-manager.lib.homeManagerConfiguration {
+    homeConfigurations."droid@avf" = home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages."aarch64-linux";
       extraSpecialArgs = { inherit inputs; accent = "#3491CB"; };
       modules = [
